@@ -60,7 +60,16 @@ deptno int,
 foreign key(deptno) references dept(deptno)
 )
 
+create table emp_bonus
+(
+empno int,
+received date,
+type int,
+foreign key(empno) references emp(empno)
+)
+
 --插花神仙
+--插dept
 insert into dept(deptno,dname,loc)
 values(10,'ACCOUNTING','NEW YORK')
 insert into dept(deptno,dname,loc)
@@ -70,7 +79,7 @@ values(30,'SALES','CHICAGO')
 insert into dept(deptno,dname,loc)
 values(40,'OPERATIONS','BOSTON')
 
---
+--插emp
 insert into emp(empno,ename,job,mgr,hiredate,sal,comm,deptno)
 values(7369,'SMITH','CLERK',7902,'1980-12-17',800,NULL,20)
 
@@ -112,3 +121,13 @@ values(7902,'FORD','ANALYST',7566,'1981-12-03',3000,NULL,20)
 
 insert into emp(empno,ename,job,mgr,hiredate,sal,comm,deptno)
 values(7934,'MILLER','CLERK',7782,'1982-01-23',1300,NULL,10)
+
+--插 emp_bonus
+insert into emp_bonus(empno,received,type)
+values(7934,'2005-03-17',1)
+insert into emp_bonus(empno,received,type)
+values(7934,'2005-02-15',2)
+insert into emp_bonus(empno,received,type)
+values(7839,'2005-02-15',3)
+insert into emp_bonus(empno,received,type)
+values(7782,'2005-02-15',1)
